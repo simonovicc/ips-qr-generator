@@ -24,6 +24,16 @@ python app.py
 
 Aplikacija će biti dostupna na `http://127.0.0.1:5000`.
 
+## Deploy
+
+Projekat je pripremljen za deploy na Render:
+
+- `buildCommand`: `pip install -r requirements.txt`
+- `startCommand`: `gunicorn app:app`
+- konfiguracija je u `render.yaml`
+
+Posle povezivanja GitHub repoa na Render dovoljno je da pokreneš deploy nad granom `main`.
+
 ## Testovi
 
 ```bash

@@ -1,4 +1,5 @@
 import io
+import os
 
 from flask import Flask, jsonify, render_template, request, send_file
 
@@ -41,4 +42,6 @@ def generate_png():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    debug = os.getenv("FLASK_DEBUG", "").lower() in {"1", "true", "yes", "on"}
+    port = int(os.getenv("PORT", "5000"))
+    app.run(host="0.0.0.0", port=port, debug=debug)
