@@ -24,6 +24,14 @@ python app.py
 
 Aplikacija će biti dostupna na `http://127.0.0.1:5000`.
 
+Za lokalni development možeš i kraće:
+
+```bash
+./run_local.sh
+```
+
+Podrazumevano pokreće na portu `5001` sa uključenim auto-reload-om.
+
 ## Deploy
 
 Projekat je pripremljen za deploy na Render:
