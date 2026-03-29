@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="sr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IPS QR Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="hero">
+        <p class="eyebrow">NBS IPS QR</p>
+        <h1>Generator za račune i fakture</h1>
+        <p class="lead">
+          Lokalno sastavljanje payload-a, server-side QR generisanje i zvanična NBS
+          validacija u istom koraku.
+        </p>
+      </section>
+
+      <section class="panel">
+        <form id="generator-form" class="form">
+          <div class="field-grid">
+            <label class="field field-span-4">
+              <span class="field-head">
+                <span class="field-label">Račun primaoca</span>
+                <code class="field-tag">R</code>
+              </span>
+              <input name="recipientAccount" value="845000000040484987" required />
+              <small>Prihvata i format sa crticama, sistem ga svodi na 18 cifara.</small>
+            </label>
+
+            <label class="field field-span-2">
+              <span class="field-head">
+                <span class="field-label">Šifra plaćanja</span>
+                <code class="field-tag">SF</code>
+              </span>
+              <input name="paymentCode" value="189" maxlength="3" required />
+              <small>Tačno tri cifre prema vrsti naloga.</small>
+            </label>
+
+            <label class="field field-span-6">
+              <span class="field-head">
+                <span class="field-label">Primalac</span>
+                <code class="field-tag">N</code>
+              </span>
+              <textarea name="recipientName" rows="3" required>JP EPS BEOGRAD
+BALKANSKA 13</textarea>
+              <small>Do 3 reda i ukupno do 70 karaktera.</small>
+            </label>
+
+            <label class="field field-span-2">
+              <span class="field-head">
+                <span class="field-label">Iznos</span>
+                <code class="field-tag">I</code>
+              </span>
+              <input name="amount" value="3596,13" required />
+              <small>Unesi iznos bez prefiksa ili sa prefiksom `RSD`.</small>
+            </label>
+
+            <label class="field field-span-3">
+              <span class="field-head">
+                <span class="field-label">Poziv na broj</span>
+                <code class="field-tag">RO</code>
+              </span>
+              <input name="referenceNumber" value="97163220000111111111000" />
+              <small>Bez razmaka. Model 97 ne sme da sadrži crtice.</small>
+            </label>
+
+            <label class="field field-span-1">
+              <span class="field-head">
+                <span class="field-label">Veličina</span>
+              </span>
+              <input name="size" type="number" min="200" max="1000" value="320" />
+              <small>Dozvoljeno 200 do 1000 px.</small>
+            </label>
+
+            <label class="field field-span-6">
+              <span class="field-head">
+                <span class="field-label">Platilac</span>
+                <code class="field-tag">P</code>
+              </span>
+              <textarea name="payer" rows="3">MRĐO MAČKATOVIĆ
+ŽUPSKA 13
+BEOGRAD 6</textarea>
+              <small>Opciono polje. Može imati do 3 reda.</small>
+            </label>
+
+            <label class="field field-span-6">
+              <span class="field-head">
+                <span class="field-label">Svrha plaćanja</span>
+                <code class="field-tag">S</code>
+              </span>
+              <input name="purpose" value="UPLATA PO RAČUNU ZA EL. ENERGIJU" />
+              <small>Jedna linija, maksimalno 35 karaktera.</small>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button type="submit">Generiši IPS QR</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="result-grid">
+        <article class="panel">
+          <div class="section-head">
+            <h2>Rezultat</h2>
+            <a id="download-link" class="download hidden" download="ips-qr.png">Preuzmi PNG</a>
+          </div>
+          <div id="qr-state" class="qr-state">QR još nije generisan.</div>
+          <img id="qr-image" class="qr-image hidden" alt="IPS QR preview" />
+        </article>
+
+        <article class="panel">
+          <div class="section-head section-head-single">
+            <h2>Payload</h2>
+          </div>
+          <pre id="payload-output" class="code-block">K:PR|V:01|C:1|...</pre>
+        </article>
+      </section>
+
+      <section class="result-grid">
+        <article class="panel">
+          <div class="section-head section-head-single">
+            <h2>Lokalna validacija</h2>
+          </div>
+          <ul id="local-errors" class="status-list muted">
+            <li>Popuni formu i pokreni generator.</li>
+          </ul>
+        </article>
+
+        <article class="panel">
+          <div class="section-head section-head-single">
+            <h2>NBS validacija</h2>
+          </div>
+          <div id="nbs-status" class="status-badge neutral">Nije pokrenuta</div>
+          <pre id="nbs-output" class="code-block compact">-</pre>
+        </article>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </body>
+  </html>

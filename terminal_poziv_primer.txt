@@ -1,0 +1,90 @@
+Primer pokretanja iz terminala
+=============================
+
+1. Ulazak u projekat
+cd /Users/milossimonovic/IPS_generator
+
+2. Aktivacija virtuelnog okruzenja
+source .venv/bin/activate
+
+3. Generisanje PNG fajla
+python generate_qr.py \
+  --recipient-account "845000000040484987" \
+  --recipient-name "JP EPS BEOGRAD\nBALKANSKA 13" \
+  --amount "3596,13" \
+  --payment-code "189" \
+  --purpose "UPLATA PO RACUNU" \
+  --reference-number "001234" \
+  --output "output/test.png"
+
+4. Generisanje PNG fajla uz proveru preko NBS API-ja
+python generate_qr.py \
+  --recipient-account "845000000040484987" \
+  --recipient-name "JP EPS BEOGRAD\nBALKANSKA 13" \
+  --amount "3596,13" \
+  --payment-code "189" \
+  --payer "MRĐO MAČKATOVIĆ\nŽUPSKA 13\nBEOGRAD 6" \
+  --purpose "UPLATA PO RAČUNU ZA EL. ENERGIJU" \
+  --reference-number "97163220000111111111000" \
+  --size 320 \
+  --validate-nbs-api \
+  --output "output/ips-qr.png"
+
+5. Pokretanje bez aktivacije .venv
+./.venv/bin/python generate_qr.py \
+  --recipient-account "845000000040484987" \
+  --recipient-name "JP EPS BEOGRAD\nBALKANSKA 13" \
+  --amount "3596,13" \
+  --payment-code "189" \
+  --purpose "UPLATA PO RACUNU" \
+  --reference-number "001234" \
+  --output "output/test.png"
+
+Napomena:
+- Ako sistem nema komandu "python", koristi "python3".
+- Sekvenca "\n" u poljima recipient-name i payer predstavlja novi red.
+
+
+Web aplikacija i API
+====================
+
+1. Ulazak u projekat
+cd /Users/milossimonovic/IPS_generator
+
+2. Aktivacija virtuelnog okruzenja
+source .venv/bin/activate
+
+3. Pokretanje web aplikacije
+python app.py
+
+4. Otvaranje u browser-u
+http://127.0.0.1:5000
+
+5. API poziv koji vraca JSON
+curl -X POST http://127.0.0.1:5000/api/generate \
+  -H 'Content-Type: application/json' \
+  --data '{
+    "recipientAccount":"845000000040484987",
+    "recipientName":"JP EPS BEOGRAD\nBALKANSKA 13",
+    "amount":"3596,13",
+    "payer":"MRĐO MAČKATOVIĆ\nŽUPSKA 13\nBEOGRAD 6",
+    "paymentCode":"189",
+    "purpose":"UPLATA PO RAČUNU ZA EL. ENERGIJU",
+    "referenceNumber":"97163220000111111111000",
+    "size":"320"
+  }'
+
+6. API poziv koji vraca PNG fajl
+curl -X POST http://127.0.0.1:5000/api/generate.png \
+  -H 'Content-Type: application/json' \
+  --data '{
+    "recipientAccount":"845000000040484987",
+    "recipientName":"JP EPS BEOGRAD\nBALKANSKA 13",
+    "amount":"3596,13",
+    "payer":"MRĐO MAČKATOVIĆ\nŽUPSKA 13\nBEOGRAD 6",
+    "paymentCode":"189",
+    "purpose":"UPLATA PO RAČUNU ZA EL. ENERGIJU",
+    "referenceNumber":"97163220000111111111000",
+    "size":"320"
+  }' \
+  --output output/from-api.png
